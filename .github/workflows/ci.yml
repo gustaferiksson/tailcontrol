@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (unsigned)
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Install build tools
+        run: brew install xcodegen
+
+      - name: Build (ad-hoc, unsigned)
+        run: ./build.sh
+
+      - name: Verify the bundle
+        run: |
+          set -euo pipefail
+          test -f dist/Tailcontrol.app/Contents/Resources/Assets.car
+          test -d dist/Tailcontrol.app/Contents/PlugIns/TailcontrolControl.appex
+          name=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIconName" dist/Tailcontrol.app/Contents/Info.plist)
+          [ "$name" = "AppIcon" ] || { echo "CFBundleIconName is '$name', expected AppIcon"; exit 1; }
