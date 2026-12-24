@@ -46,6 +46,11 @@ enum TailscaleCLI {
         process.standardOutput = output
         process.standardError = try FileHandle(forWritingTo: errors)
         try process.run()
+        let timeout = Task {
+            try await Task.sleep(for: .seconds(20))
+            process.terminate()
+        }
+        defer { timeout.cancel() }
 
         let data = output.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
