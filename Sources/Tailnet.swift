@@ -57,7 +57,8 @@ final class Tailnet {
             if let app = TailscaleCLI.app { NSWorkspace.shared.open(app) }
             throw TailscaleFailure(errorDescription: "Sign in to Tailscale first.")
         }
-        try await TailscaleCLI.run(["up", "--timeout=20s"])
+        // Any flag, even --timeout, makes `up` fail unless every non-default setting is repeated.
+        try await TailscaleCLI.run(["up"])
     }
 
     private func readyState() async throws -> String {
