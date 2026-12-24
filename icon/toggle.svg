@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <path d="M300 590 C170 590 130 480 190 400 C235 340 225 290 170 262" fill="none" stroke="#fff" stroke-width="72" stroke-linecap="round"/>
-  <path fill="#fff" fill-rule="evenodd" d="M420 420 H700 A170 170 0 0 1 700 760 H420 A170 170 0 0 1 420 420 Z M700 474 A116 116 0 1 0 700 706 A116 116 0 1 0 700 474 Z"/>
+  <mask id="cat">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <circle cx="690" cy="626" r="138" fill="#000"/>
+    <g transform="translate(690 644) scale(.78)"><g fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="112" ry="98"/><path d="M-98 -30 L-96 -130 L-22 -84 Z M98 -30 L96 -130 L22 -84 Z"/></g><circle cx="-42" cy="-6" r="19" fill="#000"/><circle cx="42" cy="-6" r="19" fill="#000"/></g>
+  </mask>
+  <g mask="url(#cat)">
+    <rect x="196" y="452" width="668" height="348" rx="174" fill="#fff"/>
+    <path d="M238 626 C238 440 250 236 372 236 C466 236 474 346 398 354" fill="none" stroke="#fff" stroke-width="84" stroke-linecap="round"/>
+  </g>
 </svg>
